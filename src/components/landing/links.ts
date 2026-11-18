@@ -1,7 +1,7 @@
 // Destinos oficiais da landing page. Não trocar por páginas intermediárias.
 export const SITE_URL = 'https://departamentoleve.com.br'
 
-export const KIWIFY_URL = 'https://pay.kiwify.com.br/MpcE1Lz'
+export const KIWIFY_URL = 'https://pay.kiwify.com.br/f1EN8K5'
 
 export const WHATSAPP_GERAL_URL =
   'https://wa.me/5511991760897?text=Ol%C3%A1%21%20Conheci%20o%20Departamento%20Leve%20e%20gostaria%20de%20tirar%20algumas%20d%C3%BAvidas%20sobre%20a%20plataforma.'

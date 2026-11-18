@@ -6,7 +6,7 @@
 export const SHOW_PLACEHOLDERS = process.env.VERCEL_ENV !== 'production'
 
 // Preço vigente no checkout da Kiwify (conferido em out/2026). Se mudar lá, mudar aqui.
-export const MENSALIDADE = 289
+export const MENSALIDADE = 249
 
 // Base do comparativo: salário médio de analista de licitações, sem encargos
 // nem benefícios. Fonte: Vagas.com.br, mapa de carreiras (consulta out/2026).
