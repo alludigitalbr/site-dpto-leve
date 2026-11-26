@@ -1,6 +1,6 @@
 // Camada única de eventos da landing. Empurra tudo para o dataLayer (GTM lê
-// daí) e, se GA4 direto ou Meta Pixel estiverem carregados (só após
-// consentimento), repassa o evento. Sem IDs configurados nada sai do browser.
+// daí) e, se GA4 direto ou Meta Pixel estiverem carregados (não carregam
+// para quem recusou os cookies), repassa o evento.
 //
 // Importante: `purchase_click` é só o clique que leva ao checkout. A
 // conversão de compra do Google Ads sai da página /obrigado, que a Kiwify

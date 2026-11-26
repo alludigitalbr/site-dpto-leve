@@ -7,7 +7,8 @@ import s from './landing.module.css'
 
 // Rastreamento do site inteiro (montado no layout). IDs entram por
 // variável de ambiente; a tag do Google (G-) da conta já vem como padrão.
-// Tudo só carrega após o consentimento de cookies.
+// As ferramentas carregam na entrada; o aviso de cookies informa e permite
+// recusar, e quem recusa deixa de ser medido.
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || ''
 const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID || 'G-5VCMWLZHWJ'
 const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || ''
@@ -30,8 +31,8 @@ function addScript(src: string) {
   document.head.appendChild(el)
 }
 
-// Carrega as ferramentas só depois do consentimento (LGPD). page_view é
-// disparado manualmente para todas as ferramentas usarem o mesmo momento.
+// page_view é disparado manualmente para todas as ferramentas usarem o
+// mesmo momento.
 function loadTracking() {
   const w = window as W
   w.dataLayer = w.dataLayer || []
@@ -70,8 +71,23 @@ function loadTracking() {
     fbq('track', 'PageView')
   }
 
-  // Conversão pedida pela página /obrigado antes do consentimento.
+  // Conversão pedida pela página /obrigado antes de o gtag existir.
   if (w[ADS_CONVERSION_PENDING]) sendAdsConversion()
+}
+
+// Recusa no meio da visita: os scripts já carregados param de usar cookies
+// e de enviar dados de anúncios; nas próximas páginas nada carrega.
+function revokeTracking() {
+  const w = window as W
+  if (typeof w.gtag === 'function') {
+    w.gtag('consent', 'update', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    })
+  }
+  if (typeof w.fbq === 'function') w.fbq('consent', 'revoke')
 }
 
 function readConsent(): 'granted' | 'denied' | null {
@@ -123,11 +139,8 @@ export function SiteAnalytics() {
       })
     }
 
-    const inicial = getConsentSnapshot()
-    if (HAS_TRACKING && inicial === 'granted') loadTracking()
-    // Com consentimento pendente, o page_view sai só quando o visitante
-    // aceitar — evita o GTM receber dois page_view ao reprocessar o dataLayer.
-    if (!HAS_TRACKING || inicial !== null) track('page_view', { page_location: window.location.href, page_title: document.title })
+    if (HAS_TRACKING && getConsentSnapshot() !== 'denied') loadTracking()
+    track('page_view', { page_location: window.location.href, page_title: document.title })
 
     // Um único listener para todos os CTAs (data-cta / data-section).
     function onClick(e: MouseEvent) {
@@ -149,10 +162,7 @@ export function SiteAnalytics() {
 
   function decide(v: 'granted' | 'denied') {
     saveConsent(v)
-    if (v === 'granted') {
-      loadTracking()
-      track('page_view', { page_location: window.location.href, page_title: document.title })
-    }
+    if (v === 'denied') revokeTracking()
   }
 
   // .page traz os tokens e estilos de botão da landing para o aviso, que
@@ -161,7 +171,7 @@ export function SiteAnalytics() {
     <div className={`${s.page} ${s.consentRoot}`}>
       <div className={s.consent} role="region" aria-label="Preferências de cookies">
         <p>
-          Usamos cookies de medição para entender como o site é utilizado. Você pode aceitar ou recusar.
+          Usamos cookies de medição para entender como o site é utilizado e melhorar nossos anúncios. Se preferir, você pode recusar.
           {PRIVACY_URL && (
             <>
               {' '}
