@@ -1734,3 +1734,46 @@
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+.cursoDate {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px auto 24px;
+  padding: 14px 22px;
+  border: 1.5px solid var(--orange);
+  border-radius: 14px;
+  background: rgb(247 130 42 / 0.1);
+  text-align: left;
+}
+
+.cursoDateIcon {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  color: var(--orange);
+}
+
+.cursoDate > span {
+  display: grid;
+  gap: 2px;
+}
+
+.cursoDateLabel {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.page .cursoDateWhen {
+  font-size: clamp(20px, 5.4vw, 28px);
+  line-height: 1.15;
+  color: #fff;
+}
+
+.cursoDateTz {
+  font-size: 13px;
+  color: var(--d-muted);
+}

@@ -7,9 +7,12 @@ import s from '@/components/landing/landing.module.css'
 
 // Página da campanha do curso gratuito: leva o visitante à comunidade do
 // curso no WhatsApp (clique medido como `curso_grupo_click`).
+// Data da aula ao vivo. Atualizar (ou remover o destaque) depois que passar.
+const DATA_AULA = 'Sábado, 12/12, às 9h'
+
 const TITLE = 'Curso de Licitação Gratuito, Ao Vivo e com Certificado | Departamento LEVE'
 const DESCRIPTION =
-  'Curso completo de licitações online, ao vivo e 100% gratuito, com certificado. Ministrado pelo engenheiro civil Eliézer Dias. Entre na comunidade e receba os materiais.'
+  'Curso completo de licitações online, ao vivo e 100% gratuito, com certificado. Sábado, 12/12, às 9h, com o engenheiro civil Eliézer Dias. Entre na comunidade.'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -28,7 +31,7 @@ const RECEBE = [
 
 const PASSOS = [
   { title: 'Entre na comunidade do curso', text: 'Clique no botão e entre no grupo do WhatsApp. É gratuito.' },
-  { title: 'Receba datas, links e materiais', text: 'Os horários das aulas, os links de acesso e os PDFs são enviados na comunidade.' },
+  { title: 'Receba o link da aula e os materiais', text: `Aula ao vivo: ${DATA_AULA.toLowerCase()} (horário de Brasília). O link de acesso e os PDFs são enviados na comunidade.` },
   {
     title: 'Aprenda licitações na prática',
     text: 'Veja como participar de licitações e como a plataforma Departamento LEVE, com inteligência artificial, facilita cada etapa.',
@@ -85,6 +88,14 @@ export default function Curso() {
               Pela primeira vez no Departamento LEVE. Engenheiro, arquiteto, empreendedor, empresário ou prestador de serviço: comece 2027 preparado para
               disputar contratos públicos e faturar mais.
             </p>
+            <p className={s.cursoDate}>
+              <IconCalendar className={s.cursoDateIcon} />
+              <span>
+                <span className={s.cursoDateLabel}>Aula ao vivo</span>
+                <strong className={s.cursoDateWhen}>{DATA_AULA}</strong>
+                <span className={s.cursoDateTz}>horário de Brasília</span>
+              </span>
+            </p>
             <div className={`${s.ctaRow} ${s.ctaCenter}`}>
               <Cta kind="grupo" section="hero" size="lg" variant="primary">
                 Entrar na comunidade do curso
@@ -92,7 +103,7 @@ export default function Curso() {
             </div>
             <p className={s.trialNote}>
               <IconInfo className={s.noteIcon} />
-              <span>Aulas online com certificado, ministradas pelo engenheiro civil Eliézer Dias. Datas, links e PDFs são enviados na comunidade.</span>
+              <span>Aula online com certificado, ministrada pelo engenheiro civil Eliézer Dias. O link da aula e os PDFs são enviados na comunidade.</span>
             </p>
           </div>
         </section>
@@ -197,7 +208,10 @@ export default function Curso() {
             <h2 id="final-title" className={s.h2}>
               Comece 2027 preparado para disputar contratos públicos.
             </h2>
-            <p className={s.lead}>Curso completo de licitações, ao vivo, online e com certificado. As vagas na comunidade são gratuitas.</p>
+            <p className={s.lead}>
+              Curso completo de licitações, ao vivo, online e com certificado. <strong className={s.accent}>{DATA_AULA}.</strong> A entrada na comunidade é
+              gratuita.
+            </p>
             <div className={`${s.ctaRow} ${s.ctaCenter}`}>
               <Cta kind="grupo" section="cta_final" size="lg" variant="primary">
                 Entrar na comunidade do curso
