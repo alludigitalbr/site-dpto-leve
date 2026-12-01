@@ -30,9 +30,9 @@ import { CASES, MENSALIDADE, MENTOR, SALARIO_ANALISTA, RESULT_STATS, SALARIO_FON
 import { KIWIFY_URL, LOGIN_URL, PRIVACY_URL, SITE_URL, TERMS_URL, WHATSAPP_GERAL_URL, YOUTUBE_VIDEO_ID } from '@/components/landing/links'
 import s from '@/components/landing/landing.module.css'
 
-const TITLE = 'Departamento Leve | Inteligência Artificial para Licitações Públicas'
+const TITLE = 'Departamento Leve | Plataforma de Licitação com Inteligência Artificial'
 const DESCRIPTION =
-  'Encontre oportunidades de licitações, analise editais com inteligência artificial, prepare declarações e conheça ferramentas e treinamento para sua empresa.'
+  'Plataforma e software de licitação com IA: encontre oportunidades, analise editais, prepare declarações e aprenda a participar de licitações com o Treinamento LEVE.'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -141,7 +141,7 @@ const PUBLICO = [
 const FAQ = [
   {
     q: 'O que é o Departamento Leve?',
-    a: 'É uma plataforma que combina inteligência artificial, treinamento e apoio especializado para ajudar empresas a encontrar oportunidades de licitação, analisar editais e preparar documentos.',
+    a: 'É uma plataforma de licitação que combina inteligência artificial, treinamento e apoio especializado para ajudar empresas a encontrar oportunidades, analisar editais, preparar documentos e aprender como participar de licitações.',
   },
   {
     q: 'Para quem é a plataforma?',
@@ -284,7 +284,7 @@ export default function Home() {
               Um departamento inteiro de licitações <span className={s.accent}>dentro da sua empresa.</span>
             </h1>
             <p className={s.heroLead}>
-              Encontre oportunidades, analise editais com IA, automatize a preparação de documentos e capacite sua equipe. Tudo em uma única plataforma.
+              A plataforma de licitação com IA para encontrar oportunidades, analisar editais, automatizar a preparação de documentos e capacitar sua equipe. Tudo em um só lugar.
             </p>
             <div className={`${s.ctaRow} ${s.ctaCenter}`}>
               <Cta kind="trial" section="hero" size="lg" variant="primary">
@@ -357,7 +357,7 @@ export default function Home() {
               id="plataforma-title"
               eyebrow="A plataforma"
               title="Seu departamento de licitações com IA."
-              intro="As atividades que uma equipe de licitações executa no dia a dia, reunidas em um só lugar e apoiadas por inteligência artificial."
+              intro="Um software de licitação que reúne as atividades que uma equipe executa no dia a dia, apoiadas por inteligência artificial."
             />
             <div className={`${s.grid} ${s.grid3}`}>
               {ATIVIDADES.map(({ icon: Icon, title, text }) => (
