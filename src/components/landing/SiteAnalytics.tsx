@@ -153,6 +153,8 @@ export function SiteAnalytics() {
       if (kind === 'purchase') track('purchase_click', { section, destination: destino })
       if (kind === 'whatsapp' || kind === 'trial' || kind === 'support') track('whatsapp_click', { section, intent: kind })
       if (kind === 'trial') track('trial_request_click', { section })
+      // Conversão da campanha do curso gratuito (entrada no grupo do WhatsApp).
+      if (kind === 'grupo') track('curso_grupo_click', { section })
     }
     document.addEventListener('click', onClick)
     return () => document.removeEventListener('click', onClick)

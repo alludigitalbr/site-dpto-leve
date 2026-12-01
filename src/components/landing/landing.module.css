@@ -1719,3 +1719,18 @@
     animation: none !important;
   }
 }
+
+/* ---------- Página /curso ---------- */
+.cursoSteps {
+  margin: 28px 0 32px;
+}
+
+.cursoMentor {
+  margin-top: 0;
+}
+
+@media (min-width: 980px) {
+  .cursoGrid4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

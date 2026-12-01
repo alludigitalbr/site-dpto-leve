@@ -13,6 +13,9 @@ export const WHATSAPP_TESTE_URL =
 export const WHATSAPP_SUPORTE_URL =
   'https://wa.me/5511991760897?text=Ol%C3%A1%21%20Acabei%20de%20comprar%20o%20Departamento%20Leve%20e%20gostaria%20de%20receber%20meu%20acesso%20%C3%A0%20plataforma.%20E-mail%20usado%20na%20compra%3A%20'
 
+// Comunidade do curso gratuito de licitações (página /curso).
+export const WHATSAPP_GRUPO_CURSO_URL = 'https://chat.whatsapp.com/HT3jd36qMFGDBVhJJxIfFZ'
+
 export const YOUTUBE_VIDEO_ID = 'reXqjKz9Yh8'
 
 // Páginas legais só aparecem no rodapé quando as URLs oficiais forem configuradas.
