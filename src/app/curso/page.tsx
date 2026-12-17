@@ -21,15 +21,15 @@ export const metadata: Metadata = {
 
 const RECEBE = [
   { icon: IconPlay, title: 'Treinamento completo', text: 'Cerca de 3h30 de aula gravada sobre licitações.' },
-  { icon: IconCalendar, title: 'No seu horário', text: 'O vídeo abre logo após o cadastro. Pause e continue quando quiser.' },
+  { icon: IconCalendar, title: 'No seu horário', text: 'O vídeo é liberado logo após o cadastro. Pause e continue quando quiser.' },
   { icon: IconGraduation, title: 'Certificado', text: 'Emitido com o nome completo que você informar no cadastro.' },
-  { icon: IconWhatsApp, title: 'Contato pelo WhatsApp', text: 'Nossa equipe fala com você e envia o certificado.' },
+  { icon: IconWhatsApp, title: 'Contato pelo WhatsApp', text: 'Envie uma mensagem e nossa equipe manda o certificado.' },
 ]
 
 const PASSOS = [
   { title: 'Preencha nome completo e WhatsApp', text: 'É gratuito e leva menos de um minuto.' },
-  { title: 'Assista ao treinamento', text: 'Ao enviar, você vai direto para o vídeo no YouTube.' },
-  { title: 'Receba seu certificado', text: 'Nossa equipe entra em contato pelo WhatsApp e envia o certificado.' },
+  { title: 'Peça seu certificado no WhatsApp', text: 'Envie a mensagem que já deixamos pronta. É por lá que nossa equipe manda o certificado.' },
+  { title: 'Assista ao treinamento', text: 'O botão do vídeo no YouTube é liberado logo após o cadastro.' },
 ]
 
 const PUBLICO = [
@@ -113,7 +113,7 @@ export default function Curso() {
           <div className={`${s.container} ${s.thanksInner}`}>
             <p className={s.eyebrow}>Como funciona</p>
             <h2 id="passos-title" className={s.h2}>
-              Do cadastro ao certificado em três passos.
+              Comece em três passos.
             </h2>
             <ol className={`${s.thanksSteps} ${s.cursoSteps}`}>
               {PASSOS.map((p, i) => (

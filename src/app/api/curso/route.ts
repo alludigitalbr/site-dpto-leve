@@ -1,7 +1,7 @@
 import { after, NextResponse } from 'next/server'
 
-// Inscrição do treinamento gratuito (/curso): avisa o Eliézer no WhatsApp e
-// devolve o link do vídeo. O link não listado fica só no servidor e aparece
+// Inscrição do treinamento gratuito (/curso): devolve o link do vídeo e, se a
+// API de envio estiver configurada, avisa a equipe no WhatsApp. O link não listado fica só no servidor e aparece
 // apenas para quem envia o formulário.
 const VIDEO_URL = process.env.CURSO_VIDEO_URL || ''
 const API_URL = process.env.CURSO_WHATSAPP_API_URL || ''
@@ -45,12 +45,12 @@ export async function POST(req: Request) {
   if (nome.split(' ').length < 2) return NextResponse.json({ erro: 'Informe seu nome completo. Ele vai no certificado.' }, { status: 400 })
   if (!whatsapp) return NextResponse.json({ erro: 'Informe um WhatsApp válido, com DDD.' }, { status: 400 })
 
-  if (!VIDEO_URL || !API_URL || !NOTIFY_NUMBER) {
-    console.error('[curso] faltam variáveis CURSO_* no ambiente')
+  if (!VIDEO_URL) {
+    console.error('[curso] falta CURSO_VIDEO_URL no ambiente')
     return NextResponse.json({ erro: 'A inscrição está indisponível no momento. Tente novamente mais tarde.' }, { status: 503 })
   }
 
   // Campo invisível: só robôs preenchem. Responde igual, sem avisar.
-  if (!dados.site) after(() => avisar({ nome, whatsapp }))
+  if (!dados.site && API_URL && NOTIFY_NUMBER) after(() => avisar({ nome, whatsapp }))
   return NextResponse.json({ videoUrl: VIDEO_URL })
 }
