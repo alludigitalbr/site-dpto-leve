@@ -1,9 +1,11 @@
 import { after, NextResponse } from 'next/server'
+import { YOUTUBE_VIDEO_ID } from '@/components/landing/links'
 
 // Inscrição do treinamento gratuito (/curso): devolve o link do vídeo e, se a
 // API de envio estiver configurada, avisa a equipe no WhatsApp. O link não listado fica só no servidor e aparece
 // apenas para quem envia o formulário.
-const VIDEO_URL = process.env.CURSO_VIDEO_URL || ''
+// Fora de produção, sem o link do curso, usa o vídeo de apresentação para a prévia funcionar.
+const VIDEO_URL = process.env.CURSO_VIDEO_URL || (process.env.VERCEL_ENV !== 'production' ? `https://www.youtube.com/watch?v=${YOUTUBE_VIDEO_ID}` : '')
 const API_URL = process.env.CURSO_WHATSAPP_API_URL || ''
 const API_TOKEN = process.env.CURSO_WHATSAPP_API_TOKEN || ''
 const NOTIFY_NUMBER = process.env.CURSO_NOTIFY_NUMBER || ''
