@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { track } from './analytics'
+import { getOrigem, track } from './analytics'
 import { IconPlay, IconWhatsApp } from './Icons'
 import { whatsappCursoUrl } from './links'
 import s from './landing.module.css'
@@ -28,7 +28,7 @@ export function CursoForm() {
       const res = await fetch('/api/curso', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(dados),
+        body: JSON.stringify({ ...dados, origem: getOrigem() }),
       })
       const json = (await res.json()) as { videoUrl?: string; erro?: string }
       if (!res.ok || !json.videoUrl) {

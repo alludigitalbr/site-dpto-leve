@@ -9,7 +9,7 @@ import s from '@/components/landing/landing.module.css'
 // libera o vídeo e avisa o Eliézer (conversão medida como `curso_inscricao`).
 const TITLE = 'Treinamento Completo de Licitações Gratuito com Certificado | Departamento LEVE'
 const DESCRIPTION =
-  'Treinamento completo de licitações, online e totalmente gratuito, com certificado. Cerca de 3h30 de aula com o engenheiro civil Eliézer Dias. Assista agora.'
+  'Treinamento completo de licitações, online e totalmente gratuito, com certificado. Quase 3 horas de aula com o engenheiro civil Eliézer Dias. Assista agora.'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 }
 
 const RECEBE = [
-  { icon: IconPlay, title: 'Treinamento completo', text: 'Cerca de 3h30 de aula gravada sobre licitações.' },
+  { icon: IconPlay, title: 'Treinamento completo', text: 'Quase 3 horas de aula gravada sobre licitações.' },
   { icon: IconCalendar, title: 'No seu horário', text: 'O vídeo é liberado logo após o cadastro. Pause e continue quando quiser.' },
   { icon: IconGraduation, title: 'Certificado', text: 'Emitido com o nome completo que você informar no cadastro.' },
   { icon: IconWhatsApp, title: 'Contato pelo WhatsApp', text: 'Envie uma mensagem e nossa equipe manda o certificado.' },
@@ -79,7 +79,7 @@ export default function Curso() {
                 Treinamento completo de licitações <span className={s.accent}>totalmente gratuito.</span>
               </h1>
               <p className={s.heroLead}>
-                Cerca de 3h30 de aula com o engenheiro civil Eliézer Dias para prestadores de serviço, consultores e empresários que querem disputar contratos
+                Quase 3 horas de aula com o engenheiro civil Eliézer Dias para prestadores de serviço, consultores e empresários que querem disputar contratos
                 públicos. Assista agora, no seu horário.
               </p>
             </div>

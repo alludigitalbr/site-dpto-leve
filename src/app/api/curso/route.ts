@@ -1,16 +1,13 @@
 import { after, NextResponse } from 'next/server'
-import { YOUTUBE_VIDEO_ID } from '@/components/landing/links'
 
-// Inscrição do treinamento gratuito (/curso): devolve o link do vídeo e, se a
-// API de envio estiver configurada, avisa a equipe no WhatsApp. O link não listado fica só no servidor e aparece
-// apenas para quem envia o formulário.
-// Fora de produção, sem o link do curso, usa o vídeo de apresentação para a prévia funcionar.
-const VIDEO_URL = process.env.CURSO_VIDEO_URL || (process.env.VERCEL_ENV !== 'production' ? `https://www.youtube.com/watch?v=${YOUTUBE_VIDEO_ID}` : '')
-const API_URL = process.env.CURSO_WHATSAPP_API_URL || ''
-const API_TOKEN = process.env.CURSO_WHATSAPP_API_TOKEN || ''
-const NOTIFY_NUMBER = process.env.CURSO_NOTIFY_NUMBER || ''
+// Inscrição do treinamento gratuito (/curso): grava o contato no painel da
+// plataforma (Admin → Leads do Curso) e devolve o link do vídeo. O link não
+// listado não vai no código da página: só recebe quem envia o formulário.
+const VIDEO_URL = process.env.CURSO_VIDEO_URL || 'https://youtu.be/-xZSZgipznI'
+const LEADS_URL = process.env.LEADS_URL || ''
+const LEADS_SECRET = process.env.LEADS_SECRET || ''
 
-type Lead = { nome: string; whatsapp: string }
+type Lead = { nome: string; whatsapp: string; origem: string }
 
 const limpar = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '')
 
@@ -21,20 +18,27 @@ function normalizarWhatsapp(v: unknown) {
   return /^[1-9]{2}9?\d{8}$/.test(d) ? `55${d}` : ''
 }
 
-// `number` e `body` seguem a API de envio do CRM; `lead` atende webhooks (n8n).
-async function avisar(lead: Lead) {
-  const body = `*Nova inscrição no treinamento gratuito*\n\nNome: ${lead.nome}\nWhatsApp: https://wa.me/${lead.whatsapp}\n\nEnviar o certificado para este contato.`
+// Resumo legível da origem do tráfego, montado com os UTMs da visita.
+function resumirOrigem(v: unknown) {
+  const o = (v && typeof v === 'object' ? v : {}) as Record<string, unknown>
+  const fonte = limpar(o.utm_source, 60) || (o.gclid ? 'Google Ads' : o.fbclid ? 'Facebook/Instagram' : '')
+  return [fonte, limpar(o.utm_campaign, 100)].filter(Boolean).join(' · ')
+}
+
+async function gravar(lead: Lead) {
   try {
-    const res = await fetch(API_URL, {
+    if (!LEADS_URL || !LEADS_SECRET) throw new Error('faltam LEADS_URL e LEADS_SECRET')
+    const res = await fetch(LEADS_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', ...(API_TOKEN ? { Authorization: `Bearer ${API_TOKEN}` } : {}) },
-      body: JSON.stringify({ number: NOTIFY_NUMBER, body, lead }),
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${LEADS_SECRET}` },
+      body: JSON.stringify(lead),
+      redirect: 'error',
       signal: AbortSignal.timeout(15000),
     })
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
   } catch (err) {
     // O contato vai para o log da Vercel para o lead não se perder.
-    console.error('[curso] aviso não enviado:', err instanceof Error ? err.message : err, JSON.stringify(lead))
+    console.error('[curso] inscrição não gravada:', err instanceof Error ? err.message : err, JSON.stringify(lead))
   }
 }
 
@@ -47,12 +51,7 @@ export async function POST(req: Request) {
   if (nome.split(' ').length < 2) return NextResponse.json({ erro: 'Informe seu nome completo. Ele vai no certificado.' }, { status: 400 })
   if (!whatsapp) return NextResponse.json({ erro: 'Informe um WhatsApp válido, com DDD.' }, { status: 400 })
 
-  if (!VIDEO_URL) {
-    console.error('[curso] falta CURSO_VIDEO_URL no ambiente')
-    return NextResponse.json({ erro: 'A inscrição está indisponível no momento. Tente novamente mais tarde.' }, { status: 503 })
-  }
-
-  // Campo invisível: só robôs preenchem. Responde igual, sem avisar.
-  if (!dados.site && API_URL && NOTIFY_NUMBER) after(() => avisar({ nome, whatsapp }))
+  // Campo invisível: só robôs preenchem. Responde igual, sem gravar.
+  if (!dados.site) after(() => gravar({ nome, whatsapp, origem: resumirOrigem(dados.origem) }))
   return NextResponse.json({ videoUrl: VIDEO_URL })
 }
