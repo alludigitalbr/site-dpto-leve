@@ -1735,45 +1735,69 @@
   }
 }
 
-.cursoDate {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  margin: 22px auto 24px;
-  padding: 14px 22px;
-  border: 1.5px solid var(--orange);
-  border-radius: 14px;
-  background: rgb(247 130 42 / 0.1);
-  text-align: left;
-}
-
-.cursoDateIcon {
-  width: 34px;
-  height: 34px;
-  flex: none;
-  color: var(--orange);
-}
-
-.cursoDate > span {
+.cursoHero {
   display: grid;
-  gap: 2px;
+  padding-bottom: 64px;
+  gap: 32px;
+  align-items: center;
 }
 
-.cursoDateLabel {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--orange);
+.cursoHero .badge {
+  margin-bottom: 18px;
 }
 
-.page .cursoDateWhen {
-  font-size: clamp(20px, 5.4vw, 28px);
-  line-height: 1.15;
-  color: #fff;
+.cursoHero .heroLead {
+  margin-top: 18px;
 }
 
-.cursoDateTz {
+@media (min-width: 980px) {
+  .cursoHero {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+  }
+}
+
+.cursoForm {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 18px;
+  background: var(--l-card);
+  color: var(--l-text);
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+.cursoField {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cursoField input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--l-muted);
+  border-radius: var(--radius-sm);
+  background: var(--l-card);
+  color: var(--l-text);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.cursoForm button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.cursoErro {
+  color: #b42318;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cursoFormNote {
+  color: var(--l-muted);
   font-size: 13px;
-  color: var(--d-muted);
 }

@@ -1,18 +1,15 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Cta } from '@/components/landing/Cta'
-import { IconBuilding, IconCalendar, IconFileCheck, IconGraduation, IconHardHat, IconInfo, IconUsers } from '@/components/landing/Icons'
+import { CursoForm } from '@/components/landing/CursoForm'
+import { IconBuilding, IconCalendar, IconGraduation, IconPlay, IconTarget, IconUsers, IconWhatsApp } from '@/components/landing/Icons'
 import { MENTOR } from '@/components/landing/content'
 import s from '@/components/landing/landing.module.css'
 
-// Página da campanha do curso gratuito: leva o visitante à comunidade do
-// curso no WhatsApp (clique medido como `curso_grupo_click`).
-// Data da aula ao vivo. Atualizar (ou remover o destaque) depois que passar.
-const DATA_AULA = 'Sábado, 12/12, às 9h'
-
-const TITLE = 'Curso de Licitação Gratuito, Ao Vivo e com Certificado | Departamento LEVE'
+// Página da campanha do treinamento gratuito (aula gravada): o formulário
+// libera o vídeo e avisa o Eliézer (conversão medida como `curso_inscricao`).
+const TITLE = 'Treinamento Completo de Licitações Gratuito com Certificado | Departamento LEVE'
 const DESCRIPTION =
-  'Curso completo de licitações online, ao vivo e 100% gratuito, com certificado. Sábado, 12/12, às 9h, com o engenheiro civil Eliézer Dias. Entre na comunidade.'
+  'Treinamento completo de licitações, online e totalmente gratuito, com certificado. Quase 3 horas de aula com o engenheiro civil Eliézer Dias. Assista agora.'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -23,26 +20,22 @@ export const metadata: Metadata = {
 }
 
 const RECEBE = [
-  { icon: IconCalendar, title: 'Aulas ao vivo e online', text: 'Assista de onde estiver e tire suas dúvidas durante as aulas.' },
-  { icon: IconGraduation, title: 'Certificado', text: 'Receba o certificado de participação no curso.' },
-  { icon: IconFileCheck, title: 'Materiais em PDF', text: 'Os materiais de apoio são enviados na comunidade do curso.' },
-  { icon: IconUsers, title: 'Comunidade no WhatsApp', text: 'Avisos das aulas, links de acesso e conteúdos em um só lugar.' },
+  { icon: IconPlay, title: 'Treinamento completo', text: 'Quase 3 horas de aula gravada sobre licitações.' },
+  { icon: IconCalendar, title: 'No seu horário', text: 'O vídeo é liberado logo após o cadastro. Pause e continue quando quiser.' },
+  { icon: IconGraduation, title: 'Certificado', text: 'Emitido com o nome completo que você informar no cadastro.' },
+  { icon: IconWhatsApp, title: 'Contato pelo WhatsApp', text: 'Envie uma mensagem e nossa equipe manda o certificado.' },
 ]
 
 const PASSOS = [
-  { title: 'Entre na comunidade do curso', text: 'Clique no botão e entre no grupo do WhatsApp. É gratuito.' },
-  { title: 'Receba o link da aula e os materiais', text: `Aula ao vivo: ${DATA_AULA.toLowerCase()} (horário de Brasília). O link de acesso e os PDFs são enviados na comunidade.` },
-  {
-    title: 'Aprenda licitações na prática',
-    text: 'Veja como participar de licitações e como a plataforma Departamento LEVE, com inteligência artificial, facilita cada etapa.',
-  },
-  { title: 'Receba seu certificado', text: 'Ao concluir o curso, você recebe o certificado.' },
+  { title: 'Preencha nome completo e WhatsApp', text: 'É gratuito e leva menos de um minuto.' },
+  { title: 'Peça seu certificado no WhatsApp', text: 'Envie a mensagem que já deixamos pronta. É por lá que nossa equipe manda o certificado.' },
+  { title: 'Assista ao treinamento', text: 'O botão do vídeo no YouTube é liberado logo após o cadastro.' },
 ]
 
 const PUBLICO = [
-  { icon: IconHardHat, title: 'Engenheiros e arquitetos', text: 'Para quem quer disputar obras e serviços de engenharia com órgãos públicos.' },
-  { icon: IconBuilding, title: 'Empreendedores e empresários', text: 'Para quem quer abrir um novo canal de vendas e faturar com contratos públicos.' },
   { icon: IconUsers, title: 'Prestadores de serviço', text: 'Para quem quer vender seus serviços para prefeituras, estados e União.' },
+  { icon: IconTarget, title: 'Consultores', text: 'Para quem quer orientar empresas que participam de licitações.' },
+  { icon: IconBuilding, title: 'Empresários', text: 'Para quem quer abrir um novo canal de vendas com contratos públicos.' },
 ]
 
 export default function Curso() {
@@ -60,51 +53,37 @@ export default function Curso() {
             <span className={s.brandName}>Departamento Leve</span>
           </Link>
           <div className={s.headerActions}>
-            <Cta kind="grupo" section="header" size="sm" variant="primary">
-              Entrar no grupo
-            </Cta>
+            <a href="#inscricao" className={`${s.btn} ${s.btn_primary} ${s.btn_sm}`}>
+              Assistir grátis
+            </a>
           </div>
         </div>
       </header>
 
       <main id="conteudo">
         <section className={`${s.section} ${s.dark} ${s.hero}`} aria-labelledby="curso-title">
-          <div className={`${s.container} ${s.heroCenter}`}>
-            <p className={s.badge}>
-              <span>Ao vivo</span>
-              <span className={s.dot} aria-hidden="true">
-                •
-              </span>
-              <span className={s.badgeStrong}>100% gratuito</span>
-              <span className={s.dot} aria-hidden="true">
-                •
-              </span>
-              <span>Com certificado</span>
-            </p>
-            <h1 id="curso-title" className={s.h1}>
-              Curso completo de licitações <span className={s.accent}>ao vivo e 100% gratuito.</span>
-            </h1>
-            <p className={s.heroLead}>
-              Pela primeira vez no Departamento LEVE. Engenheiro, arquiteto, empreendedor, empresário ou prestador de serviço: comece 2027 preparado para
-              disputar contratos públicos e faturar mais.
-            </p>
-            <p className={s.cursoDate}>
-              <IconCalendar className={s.cursoDateIcon} />
-              <span>
-                <span className={s.cursoDateLabel}>Aula ao vivo</span>
-                <strong className={s.cursoDateWhen}>{DATA_AULA}</strong>
-                <span className={s.cursoDateTz}>horário de Brasília</span>
-              </span>
-            </p>
-            <div className={`${s.ctaRow} ${s.ctaCenter}`}>
-              <Cta kind="grupo" section="hero" size="lg" variant="primary">
-                Entrar na comunidade do curso
-              </Cta>
+          <div className={`${s.container} ${s.cursoHero}`}>
+            <div>
+              <p className={s.badge}>
+                <span>Online</span>
+                <span className={s.dot} aria-hidden="true">
+                  •
+                </span>
+                <span className={s.badgeStrong}>100% gratuito</span>
+                <span className={s.dot} aria-hidden="true">
+                  •
+                </span>
+                <span>Com certificado</span>
+              </p>
+              <h1 id="curso-title" className={s.h1}>
+                Treinamento completo de licitações <span className={s.accent}>totalmente gratuito.</span>
+              </h1>
+              <p className={s.heroLead}>
+                Quase 3 horas de aula com o engenheiro civil Eliézer Dias para prestadores de serviço, consultores e empresários que querem disputar contratos
+                públicos. Assista agora, no seu horário.
+              </p>
             </div>
-            <p className={s.trialNote}>
-              <IconInfo className={s.noteIcon} />
-              <span>Aula online com certificado, ministrada pelo engenheiro civil Eliézer Dias. O link da aula e os PDFs são enviados na comunidade.</span>
-            </p>
+            <CursoForm />
           </div>
         </section>
 
@@ -134,7 +113,7 @@ export default function Curso() {
           <div className={`${s.container} ${s.thanksInner}`}>
             <p className={s.eyebrow}>Como funciona</p>
             <h2 id="passos-title" className={s.h2}>
-              Do grupo ao certificado em quatro passos.
+              Comece em três passos.
             </h2>
             <ol className={`${s.thanksSteps} ${s.cursoSteps}`}>
               {PASSOS.map((p, i) => (
@@ -150,9 +129,9 @@ export default function Curso() {
               ))}
             </ol>
             <div className={`${s.ctaRow} ${s.ctaCenter}`}>
-              <Cta kind="grupo" section="passos" size="lg" variant="primary">
-                Quero participar gratuitamente
-              </Cta>
+              <a href="#inscricao" className={`${s.btn} ${s.btn_primary} ${s.btn_lg}`}>
+                Quero assistir gratuitamente
+              </a>
             </div>
           </div>
         </section>
@@ -186,7 +165,7 @@ export default function Curso() {
                 {/* eslint-disable-next-line @next/next/no-img-element -- foto estática em /public */}
                 <img src={MENTOR.photo} alt={`Foto de ${MENTOR.name}`} className={s.mentorPhoto} width={720} height={960} loading="lazy" />
                 <div>
-                  <p className={s.eyebrow}>Quem ministra o curso?</p>
+                  <p className={s.eyebrow}>Quem ministra o treinamento?</p>
                   <h2 id="mentor-title" className={s.mentorName}>
                     Conheça {MENTOR.name}
                   </h2>
@@ -208,14 +187,11 @@ export default function Curso() {
             <h2 id="final-title" className={s.h2}>
               Comece 2027 preparado para disputar contratos públicos.
             </h2>
-            <p className={s.lead}>
-              Curso completo de licitações, ao vivo, online e com certificado. <strong className={s.accent}>{DATA_AULA}.</strong> A entrada na comunidade é
-              gratuita.
-            </p>
+            <p className={s.lead}>Treinamento completo de licitações, online, totalmente gratuito e com certificado.</p>
             <div className={`${s.ctaRow} ${s.ctaCenter}`}>
-              <Cta kind="grupo" section="cta_final" size="lg" variant="primary">
-                Entrar na comunidade do curso
-              </Cta>
+              <a href="#inscricao" className={`${s.btn} ${s.btn_primary} ${s.btn_lg}`}>
+                Assistir ao treinamento grátis
+              </a>
             </div>
           </div>
         </section>
