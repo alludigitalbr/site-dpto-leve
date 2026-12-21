@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CursoForm } from '@/components/landing/CursoForm'
-import { IconBuilding, IconCalendar, IconGraduation, IconPlay, IconTarget, IconUsers, IconWhatsApp } from '@/components/landing/Icons'
+import { IconBuilding, IconCalendar, IconDownload, IconGraduation, IconPlay, IconTarget, IconUsers } from '@/components/landing/Icons'
 import { MENTOR } from '@/components/landing/content'
 import s from '@/components/landing/landing.module.css'
 
@@ -22,14 +22,14 @@ export const metadata: Metadata = {
 const RECEBE = [
   { icon: IconPlay, title: 'Treinamento completo', text: 'Quase 3 horas de aula gravada sobre licitações.' },
   { icon: IconCalendar, title: 'No seu horário', text: 'O vídeo é liberado logo após o cadastro. Pause e continue quando quiser.' },
-  { icon: IconGraduation, title: 'Certificado', text: 'Emitido com o nome completo que você informar no cadastro.' },
-  { icon: IconWhatsApp, title: 'Contato pelo WhatsApp', text: 'Envie uma mensagem e nossa equipe manda o certificado.' },
+  { icon: IconGraduation, title: 'Certificado', text: 'Emitido com o nome completo que você informar. Peça pelo WhatsApp após o cadastro.' },
+  { icon: IconDownload, title: 'Material em PDF', text: 'Os slides da aula para baixar, consultar e revisar quando quiser.' },
 ]
 
 const PASSOS = [
   { title: 'Preencha nome completo e WhatsApp', text: 'É gratuito e leva menos de um minuto.' },
   { title: 'Peça seu certificado no WhatsApp', text: 'Envie a mensagem que já deixamos pronta. É por lá que nossa equipe manda o certificado.' },
-  { title: 'Assista ao treinamento', text: 'O botão do vídeo no YouTube é liberado logo após o cadastro.' },
+  { title: 'Assista ao treinamento', text: 'O vídeo no YouTube e o material em PDF são liberados logo após o cadastro.' },
 ]
 
 const PUBLICO = [

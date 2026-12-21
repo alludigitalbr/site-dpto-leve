@@ -1,9 +1,10 @@
 import { after, NextResponse } from 'next/server'
 
 // Inscrição do treinamento gratuito (/curso): grava o contato no painel da
-// plataforma (Admin → Leads do Curso) e devolve o link do vídeo. O link não
+// plataforma (Admin → Leads do Curso) e devolve os links do vídeo e do material em PDF. O link não
 // listado não vai no código da página: só recebe quem envia o formulário.
 const VIDEO_URL = process.env.CURSO_VIDEO_URL || 'https://youtu.be/-xZSZgipznI'
+const MATERIAL_URL = '/material/treinamento-leve.pdf'
 const LEADS_URL = process.env.LEADS_URL || ''
 const LEADS_SECRET = process.env.LEADS_SECRET || ''
 
@@ -53,5 +54,5 @@ export async function POST(req: Request) {
 
   // Campo invisível: só robôs preenchem. Responde igual, sem gravar.
   if (!dados.site) after(() => gravar({ nome, whatsapp, origem: resumirOrigem(dados.origem) }))
-  return NextResponse.json({ videoUrl: VIDEO_URL })
+  return NextResponse.json({ videoUrl: VIDEO_URL, materialUrl: MATERIAL_URL })
 }
