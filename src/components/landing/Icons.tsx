@@ -99,6 +99,12 @@ export const IconPlay = (p: P) => (
   </Svg>
 )
 
+export const IconDownload = (p: P) => (
+  <Svg {...p}>
+    <path d="M12 4v11m-5-5 5 5 5-5M5 20h14" />
+  </Svg>
+)
+
 export const IconGraduation = (p: P) => (
   <Svg {...p}>
     <path d="m2 9 10-5 10 5-10 5z" />

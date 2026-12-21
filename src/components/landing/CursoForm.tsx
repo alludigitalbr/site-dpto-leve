@@ -2,16 +2,16 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { getOrigem, track } from './analytics'
-import { IconPlay, IconWhatsApp } from './Icons'
+import { IconDownload, IconPlay, IconWhatsApp } from './Icons'
 import { whatsappCursoUrl } from './links'
 import s from './landing.module.css'
 
 // Formulário do treinamento gratuito: depois do envio, incentiva o inscrito a
-// iniciar a conversa no WhatsApp e libera o vídeo. `curso_inscricao` é a conversão da campanha (sem dados pessoais).
+// iniciar a conversa no WhatsApp e libera o vídeo e o material em PDF. `curso_inscricao` é a conversão da campanha (sem dados pessoais).
 export function CursoForm() {
   const [status, setStatus] = useState<'idle' | 'enviando'>('idle')
   const [erro, setErro] = useState('')
-  const [inscrito, setInscrito] = useState<{ nome: string; videoUrl: string } | null>(null)
+  const [inscrito, setInscrito] = useState<{ nome: string; videoUrl: string; materialUrl?: string } | null>(null)
   const prontoRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
@@ -30,14 +30,14 @@ export function CursoForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...dados, origem: getOrigem() }),
       })
-      const json = (await res.json()) as { videoUrl?: string; erro?: string }
+      const json = (await res.json()) as { videoUrl?: string; materialUrl?: string; erro?: string }
       if (!res.ok || !json.videoUrl) {
         setErro(json.erro || 'Não foi possível enviar. Tente novamente.')
         setStatus('idle')
         return
       }
       track('curso_inscricao')
-      setInscrito({ nome: String(dados.nome).replace(/\s+/g, ' ').trim(), videoUrl: json.videoUrl })
+      setInscrito({ nome: String(dados.nome).replace(/\s+/g, ' ').trim(), videoUrl: json.videoUrl, materialUrl: json.materialUrl })
     } catch {
       setErro('Não foi possível enviar. Verifique sua conexão e tente novamente.')
       setStatus('idle')
@@ -68,6 +68,19 @@ export function CursoForm() {
           <span>Assistir ao treinamento</span>
           <span className={s.srOnly}> (abre o YouTube em nova aba)</span>
         </a>
+        {inscrito.materialUrl && (
+          <a
+            href={inscrito.materialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${s.btn} ${s.btn_secondaryLight} ${s.btn_lg}`}
+            onClick={() => track('curso_material_click')}
+          >
+            <IconDownload className={s.btnIcon} />
+            <span>Baixar o material em PDF</span>
+            <span className={s.srOnly}> (abre em nova aba)</span>
+          </a>
+        )}
       </div>
     )
   }
