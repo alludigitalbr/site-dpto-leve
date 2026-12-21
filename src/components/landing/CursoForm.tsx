@@ -6,17 +6,53 @@ import { IconDownload, IconPlay, IconWhatsApp } from './Icons'
 import { whatsappCursoUrl } from './links'
 import s from './landing.module.css'
 
+// Máscara (11) 99999-9999, ou (11) 9999-9999 para fixo. Remove o 55 do país só
+// com "+" ou quando o número chega inteiro (colado ou preenchido pelo navegador),
+// porque 55 também é DDD.
+function mascararWhatsapp(valor: string, inteiro: boolean) {
+  let d = valor.replace(/\D/g, '')
+  if (valor.trim().startsWith('+')) {
+    if (d.length <= 2 && '55'.startsWith(d)) return `+${d}`
+    d = d.replace(/^55/, '')
+  } else if (inteiro && d.length > 11) {
+    d = d.replace(/^55/, '')
+  }
+  d = d.replace(/^0+/, '').slice(0, 11)
+  if (d.length <= 2) return d && `(${d}`
+  if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`
+  const corte = d.length === 11 ? 7 : 6
+  return `(${d.slice(0, 2)}) ${d.slice(2, corte)}-${d.slice(corte)}`
+}
+
 // Formulário do treinamento gratuito: depois do envio, incentiva o inscrito a
 // iniciar a conversa no WhatsApp e libera o vídeo e o material em PDF. `curso_inscricao` é a conversão da campanha (sem dados pessoais).
 export function CursoForm() {
   const [status, setStatus] = useState<'idle' | 'enviando'>('idle')
   const [erro, setErro] = useState('')
   const [inscrito, setInscrito] = useState<{ nome: string; videoUrl: string; materialUrl?: string } | null>(null)
+  const [whatsapp, setWhatsapp] = useState('')
   const prontoRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
     if (inscrito) prontoRef.current?.focus()
   }, [inscrito])
+
+  function onWhatsapp(e: React.ChangeEvent<HTMLInputElement>) {
+    const campo = e.currentTarget
+    const cursor = campo.selectionStart ?? campo.value.length
+    const noFim = cursor === campo.value.length
+    const digitosAntes = campo.value.slice(0, cursor).replace(/\D/g, '').length
+    const inteiro = campo.value.length - whatsapp.length > 1
+    const novo = mascararWhatsapp(campo.value, inteiro)
+    setWhatsapp(novo)
+    if (noFim) return
+    // Correção no meio do número: mantém o cursor depois do mesmo dígito.
+    requestAnimationFrame(() => {
+      let pos = 0
+      for (let n = 0; pos < novo.length && n < digitosAntes; pos++) if (/\d/.test(novo[pos])) n++
+      campo.setSelectionRange(pos, pos)
+    })
+  }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -97,7 +133,7 @@ export function CursoForm() {
       </label>
       <label className={s.cursoField}>
         WhatsApp
-        <input name="whatsapp" type="tel" inputMode="tel" autoComplete="tel-national" required maxLength={20} placeholder="(11) 99999-9999" />
+        <input name="whatsapp" type="tel" inputMode="tel" autoComplete="tel-national" required value={whatsapp} onChange={onWhatsapp} placeholder="(11) 99999-9999" />
       </label>
       <input name="site" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className={s.srOnly} />
       {erro && (
