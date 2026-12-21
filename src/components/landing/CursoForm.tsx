@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { getOrigem, track } from './analytics'
-import { IconDownload, IconPlay, IconWhatsApp } from './Icons'
-import { whatsappCursoUrl } from './links'
+import { IconDownload, IconPlay } from './Icons'
 import s from './landing.module.css'
 
 // Máscara (11) 99999-9999, ou (11) 9999-9999 para fixo. Remove o 55 do país só
@@ -24,12 +23,11 @@ function mascararWhatsapp(valor: string, inteiro: boolean) {
   return `(${d.slice(0, 2)}) ${d.slice(2, corte)}-${d.slice(corte)}`
 }
 
-// Formulário do treinamento gratuito: depois do envio, incentiva o inscrito a
-// iniciar a conversa no WhatsApp e libera o vídeo e o material em PDF. `curso_inscricao` é a conversão da campanha (sem dados pessoais).
+// Formulário do treinamento gratuito: depois do envio, libera o vídeo e o material em PDF. `curso_inscricao` é a conversão da campanha (sem dados pessoais).
 export function CursoForm() {
   const [status, setStatus] = useState<'idle' | 'enviando'>('idle')
   const [erro, setErro] = useState('')
-  const [inscrito, setInscrito] = useState<{ nome: string; videoUrl: string; materialUrl?: string } | null>(null)
+  const [inscrito, setInscrito] = useState<{ videoUrl: string; materialUrl?: string } | null>(null)
   const [whatsapp, setWhatsapp] = useState('')
   const prontoRef = useRef<HTMLHeadingElement>(null)
 
@@ -73,7 +71,7 @@ export function CursoForm() {
         return
       }
       track('curso_inscricao')
-      setInscrito({ nome: String(dados.nome).replace(/\s+/g, ' ').trim(), videoUrl: json.videoUrl, materialUrl: json.materialUrl })
+      setInscrito({ videoUrl: json.videoUrl, materialUrl: json.materialUrl })
     } catch {
       setErro('Não foi possível enviar. Verifique sua conexão e tente novamente.')
       setStatus('idle')
@@ -84,22 +82,10 @@ export function CursoForm() {
     return (
       <div id="inscricao" className={s.cursoForm}>
         <h2 ref={prontoRef} tabIndex={-1} className={s.h3}>
-          Inscrição feita! Agora peça seu certificado.
+          Inscrição feita! Bom treinamento.
         </h2>
-        <p>Envie a mensagem que já deixamos pronta no WhatsApp. É por lá que nossa equipe manda o seu certificado.</p>
-        <a
-          href={whatsappCursoUrl(inscrito.nome)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${s.btn} ${s.btn_primary} ${s.btn_lg}`}
-          onClick={() => track('curso_whatsapp_click')}
-        >
-          <IconWhatsApp className={s.btnIcon} />
-          <span>Pedir meu certificado</span>
-          <span className={s.srOnly}> (abre o WhatsApp em nova aba)</span>
-        </a>
-        <p>Depois, volte aqui e assista ao treinamento:</p>
-        <a href={inscrito.videoUrl} target="_blank" rel="noopener noreferrer" className={`${s.btn} ${s.btn_secondaryLight} ${s.btn_lg}`} onClick={() => track('curso_video_click')}>
+        <p>Seu acesso já está liberado. O Eliézer vai enviar seu certificado pelo WhatsApp que você informou.</p>
+        <a href={inscrito.videoUrl} target="_blank" rel="noopener noreferrer" className={`${s.btn} ${s.btn_primary} ${s.btn_lg}`} onClick={() => track('curso_video_click')}>
           <IconPlay className={s.btnIcon} />
           <span>Assistir ao treinamento</span>
           <span className={s.srOnly}> (abre o YouTube em nova aba)</span>

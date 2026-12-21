@@ -13,10 +13,6 @@ export const WHATSAPP_TESTE_URL =
 export const WHATSAPP_SUPORTE_URL =
   'https://wa.me/5511991760897?text=Ol%C3%A1%21%20Acabei%20de%20comprar%20o%20Departamento%20Leve%20e%20gostaria%20de%20receber%20meu%20acesso%20%C3%A0%20plataforma.%20E-mail%20usado%20na%20compra%3A%20'
 
-// Treinamento gratuito (/curso): o próprio inscrito inicia a conversa e pede o certificado.
-export const whatsappCursoUrl = (nome: string) =>
-  `https://wa.me/5511991760897?text=${encodeURIComponent(`Olá! Meu nome é ${nome}. Me inscrevi no treinamento gratuito de licitações e quero receber meu certificado.`)}`
-
 export const YOUTUBE_VIDEO_ID = 'reXqjKz9Yh8'
 
 // Páginas legais só aparecem no rodapé quando as URLs oficiais forem configuradas.

@@ -6,7 +6,7 @@ import { MENTOR } from '@/components/landing/content'
 import s from '@/components/landing/landing.module.css'
 
 // Página da campanha do treinamento gratuito (aula gravada): o formulário
-// libera o vídeo e avisa o Eliézer (conversão medida como `curso_inscricao`).
+// libera o vídeo e o material em PDF (conversão medida como `curso_inscricao`).
 const TITLE = 'Treinamento Completo de Licitações Gratuito com Certificado | Departamento LEVE'
 const DESCRIPTION =
   'Treinamento completo de licitações, online e totalmente gratuito, com certificado. Quase 3 horas de aula com o engenheiro civil Eliézer Dias. Assista agora.'
@@ -22,14 +22,14 @@ export const metadata: Metadata = {
 const RECEBE = [
   { icon: IconPlay, title: 'Treinamento completo', text: 'Quase 3 horas de aula gravada sobre licitações.' },
   { icon: IconCalendar, title: 'No seu horário', text: 'O vídeo é liberado logo após o cadastro. Pause e continue quando quiser.' },
-  { icon: IconGraduation, title: 'Certificado', text: 'Emitido com o nome completo que você informar. Peça pelo WhatsApp após o cadastro.' },
+  { icon: IconGraduation, title: 'Certificado', text: 'Emitido com o nome completo que você informar. O Eliézer envia pelo WhatsApp.' },
   { icon: IconDownload, title: 'Material em PDF', text: 'Os slides da aula para baixar, consultar e revisar quando quiser.' },
 ]
 
 const PASSOS = [
   { title: 'Preencha nome completo e WhatsApp', text: 'É gratuito e leva menos de um minuto.' },
-  { title: 'Peça seu certificado no WhatsApp', text: 'Envie a mensagem que já deixamos pronta. É por lá que nossa equipe manda o certificado.' },
   { title: 'Assista ao treinamento', text: 'O vídeo no YouTube e o material em PDF são liberados logo após o cadastro.' },
+  { title: 'Receba seu certificado', text: 'O Eliézer envia pelo WhatsApp que você informou no cadastro.' },
 ]
 
 const PUBLICO = [
