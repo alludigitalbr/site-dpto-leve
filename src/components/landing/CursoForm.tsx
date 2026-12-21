@@ -84,7 +84,7 @@ export function CursoForm() {
         <h2 ref={prontoRef} tabIndex={-1} className={s.h3}>
           Inscrição feita! Bom treinamento.
         </h2>
-        <p>Seu acesso já está liberado. O Eliézer vai enviar seu certificado pelo WhatsApp que você informou.</p>
+        <p>Seu acesso já está liberado.</p>
         <a href={inscrito.videoUrl} target="_blank" rel="noopener noreferrer" className={`${s.btn} ${s.btn_primary} ${s.btn_lg}`} onClick={() => track('curso_video_click')}>
           <IconPlay className={s.btnIcon} />
           <span>Assistir ao treinamento</span>
